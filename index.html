@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hospital Clinic Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="portal-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="heart-pulse"></i>
+                    <span>MediCare</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <i data-lucide="users"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="calendar"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="file-text"></i>
+                    <span>Medical Records</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="stethoscope"></i>
+                    <span>Consultations</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="pill"></i>
+                    <span>Prescriptions</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop" alt="Dr. Sarah Wilson">
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Dr. Sarah Wilson</div>
+                        <div class="user-role">Cardiologist</div>
+                    </div>
+                </div>
+                <button class="logout-btn" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search patients, appointments, records..." id="main-search">
+                </div>
+                <div class="top-actions">
+                    <button class="icon-btn" id="notifications-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="primary-btn">
+                        <i data-lucide="plus"></i>
+                        New Appointment
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-wrapper">
+                <!-- Patient Overview Section -->
+                <div class="section-header">
+                    <div>
+                        <h1>Patient Overview</h1>
+                        <p class="subtitle">Manage and view patient information</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="secondary-btn">
+                            <i data-lucide="filter"></i>
+                            Filter
+                        </button>
+                        <button class="secondary-btn">
+                            <i data-lucide="download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">1,248</div>
+                            <div class="stat-label">Total Patients</div>
+                            <div class="stat-change positive">
+                                <i data-lucide="trending-up"></i>
+                                12% from last month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-icon">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Today's Appointments</div>
+                            <div class="stat-change">
+                                <i data-lucide="clock"></i>
+                                8 pending
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <div class="stat-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">89</div>
+                            <div class="stat-label">Active Cases</div>
+                            <div class="stat-change">
+                                <i data-lucide="alert-circle"></i>
+                                12 critical
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card orange">
+                        <div class="stat-icon">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">234</div>
+                            <div class="stat-label">Reports Generated</div>
+                            <div class="stat-change positive">
+                                <i data-lucide="trending-up"></i>
+                                18% increase
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Details and Appointments Grid -->
+                <div class="main-grid">
+                    <!-- Patient Details Card -->
+                    <div class="details-card">
+                        <div class="card-header">
+                            <h2>Patient Details</h2>
+                            <div class="card-actions">
+                                <button class="icon-btn-small" title="Edit patient details">
+                                    <i data-lucide="edit"></i>
+                                </button>
+                                <button class="icon-btn-small" title="More options">
+                                    <i data-lucide="more-vertical"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="patient-header">
+                            <div class="patient-avatar-large">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop" alt="Emily Johnson">
+                            </div>
+                            <div class="patient-info-main">
+                                <h3>Emily Johnson</h3>
+                                <p class="patient-id">Patient ID: #PT-2024-0856</p>
+                                <div class="patient-meta">
+                                    <span class="meta-item">
+                                        <i data-lucide="calendar"></i>
+                                        28 years old
+                                    </span>
+                                    <span class="meta-item">
+                                        <i data-lucide="phone"></i>
+                                        +1 (555) 123-4567
+                                    </span>
+                                </div>
+                                <div class="status-badges">
+                                    <span class="badge badge-success">Active</span>
+                                    <span class="badge badge-info">Insured</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-tabs">
+                            <button class="tab-btn active" data-tab="general">General</button>
+                            <button class="tab-btn" data-tab="medical">Medical History</button>
+                            <button class="tab-btn" data-tab="vitals">Vitals</button>
+                        </div>
+
+                        <div class="tab-content active" id="general-tab">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Date of Birth</label>
+                                    <span>March 15, 1996</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Blood Type</label>
+                                    <span>A+</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Address</label>
+                                    <span>456 Oak Avenue, NY 10001</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Emergency Contact</label>
+                                    <span>John Johnson - +1 (555) 987-6543</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Insurance Provider</label>
+                                    <span>HealthCare Plus</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Policy Number</label>
+                                    <span>HCP-2024-8856734</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="medical-tab">
+                            <div class="medical-history">
+                                <div class="history-item">
+                                    <div class="history-icon allergies">
+                                        <i data-lucide="alert-triangle"></i>
+                                    </div>
+                                    <div class="history-content">
+                                        <h4>Allergies</h4>
+                                        <p>Penicillin, Shellfish, Pollen</p>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <div class="history-icon conditions">
+                                        <i data-lucide="activity"></i>
+                                    </div>
+                                    <div class="history-content">
+                                        <h4>Chronic Conditions</h4>
+                                        <p>Asthma (Controlled), Hypertension</p>
+                                    </div>
+                                </div>
+                                <div class="history-item">
+                                    <div class="history-icon medications">
+                                        <i data-lucide="pill"></i>
+                                    </div>
+                                    <div class="history-content">
+                                        <h4>Current Medications</h4>
+                                        <p>Lisinopril 10mg, Albuterol Inhaler</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="vitals-tab">
+                            <div class="vitals-grid">
+                                <div class="vital-item">
+                                    <div class="vital-icon bp">
+                                        <i data-lucide="heart"></i>
+                                    </div>
+                                    <div class="vital-info">
+                                        <label>Blood Pressure</label>
+                                        <span class="vital-value">120/80</span>
+                                        <span class="vital-unit">mmHg</span>
+                                    </div>
+                                </div>
+                                <div class="vital-item">
+                                    <div class="vital-icon temp">
+                                        <i data-lucide="thermometer"></i>
+                                    </div>
+                                    <div class="vital-info">
+                                        <label>Temperature</label>
+                                        <span class="vital-value">98.6</span>
+                                        <span class="vital-unit">°F</span>
+                                    </div>
+                                </div>
+                                <div class="vital-item">
+                                    <div class="vital-icon pulse">
+                                        <i data-lucide="activity"></i>
+                                    </div>
+                                    <div class="vital-info">
+                                        <label>Heart Rate</label>
+                                        <span class="vital-value">72</span>
+                                        <span class="vital-unit">bpm</span>
+                                    </div>
+                                </div>
+                                <div class="vital-item">
+                                    <div class="vital-icon weight">
+                                        <i data-lucide="scale"></i>
+                                    </div>
+                                    <div class="vital-info">
+                                        <label>Weight</label>
+                                        <span class="vital-value">65</span>
+                                        <span class="vital-unit">kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments & Records Column -->
+                    <div class="side-column">
+                        <!-- Upcoming Appointments -->
+                        <div class="appointments-card">
+                            <div class="card-header">
+                                <h2>Upcoming Appointments</h2>
+                                <button class="text-btn">View All</button>
+                            </div>
+
+                            <div class="appointments-list" id="appointments-list">
+                                <div class="appointment-item">
+                                    <div class="appointment-date">
+                                        <div class="date-day">15</div>
+                                        <div class="date-month">JAN</div>
+                                    </div>
+                                    <div class="appointment-details">
+                                        <h4>Regular Checkup</h4>
+                                        <p class="appointment-time">
+                                            <i data-lucide="clock"></i>
+                                            10:30 AM - 11:00 AM
+                                        </p>
+                                        <p class="appointment-doctor">Dr. Michael Chen</p>
+                                    </div>
+                                    <div class="appointment-status">
+                                        <span class="badge badge-warning">Pending</span>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-item">
+                                    <div class="appointment-date">
+                                        <div class="date-day">22</div>
+                                        <div class="date-month">JAN</div>
+                                    </div>
+                                    <div class="appointment-details">
+                                        <h4>Follow-up Visit</h4>
+                                        <p class="appointment-time">
+                                            <i data-lucide="clock"></i>
+                                            2:00 PM - 2:30 PM
+                                        </p>
+                                        <p class="appointment-doctor">Dr. Sarah Wilson</p>
+                                    </div>
+                                    <div class="appointment-status">
+                                        <span class="badge badge-success">Confirmed</span>
+                                    </div>
+                                </div>
+
+                                <div class="appointment-item">
+                                    <div class="appointment-date">
+                                        <div class="date-day">28</div>
+                                        <div class="date-month">JAN</div>
+                                    </div>
+                                    <div class="appointment-details">
+                                        <h4>Lab Results Review</h4>
+                                        <p class="appointment-time">
+                                            <i data-lucide="clock"></i>
+                                            11:00 AM - 11:30 AM
+                                        </p>
+                                        <p class="appointment-doctor">Dr. Emily Parker</p>
+                                    </div>
+                                    <div class="appointment-status">
+                                        <span class="badge badge-info">Scheduled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Medical Records -->
+                        <div class="records-card">
+                            <div class="card-header">
+                                <h2>Medical Records</h2>
+                                <button class="text-btn">View All</button>
+                            </div>
+
+                            <div class="records-list">
+                                <div class="record-item">
+                                    <div class="record-icon">
+                                        <i data-lucide="file-text"></i>
+                                    </div>
+                                    <div class="record-info">
+                                        <h4>Blood Test Results</h4>
+                                        <p>Jan 10, 2024</p>
+                                    </div>
+                                    <div class="record-actions">
+                                        <button class="icon-btn-small" title="Download record">
+                                            <i data-lucide="download"></i>
+                                        </button>
+                                        <button class="icon-btn-small" title="View record">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="record-item">
+                                    <div class="record-icon">
+                                        <i data-lucide="image"></i>
+                                    </div>
+                                    <div class="record-info">
+                                        <h4>X-Ray Scan - Chest</h4>
+                                        <p>Jan 8, 2024</p>
+                                    </div>
+                                    <div class="record-actions">
+                                        <button class="icon-btn-small" title="Download record">
+                                            <i data-lucide="download"></i>
+                                        </button>
+                                        <button class="icon-btn-small" title="View record">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="record-item">
+                                    <div class="record-icon">
+                                        <i data-lucide="clipboard"></i>
+                                    </div>
+                                    <div class="record-info">
+                                        <h4>Prescription Record</h4>
+                                        <p>Jan 5, 2024</p>
+                                    </div>
+                                    <div class="record-actions">
+                                        <button class="icon-btn-small" title="Download record">
+                                            <i data-lucide="download"></i>
+                                        </button>
+                                        <button class="icon-btn-small" title="View record">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="record-item">
+                                    <div class="record-icon">
+                                        <i data-lucide="activity"></i>
+                                    </div>
+                                    <div class="record-info">
+                                        <h4>ECG Report</h4>
+                                        <p>Dec 28, 2023</p>
+                                    </div>
+                                    <div class="record-actions">
+                                        <button class="icon-btn-small" title="Download record">
+                                            <i data-lucide="download"></i>
+                                        </button>
+                                        <button class="icon-btn-small" title="View record">
+                                            <i data-lucide="eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
